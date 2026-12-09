@@ -15,6 +15,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $confirm  = $_POST['confirm_password'] ?? '';
+        if (!csrf_valid()) {
+        $errors[] = 'Invalid form submission. Please try again.';
+    }
 
     if ($name === '') {
         $errors[] = 'Full name is required.';
@@ -58,6 +61,7 @@ require __DIR__ . '/includes/header.php';
     <?php endforeach; ?>
 
     <form method="post" id="registerForm" novalidate>
+                <?= csrf_field() ?>
         <label for="full_name">Full name</label>
         <input type="text" id="full_name" name="full_name" value="<?= e($name) ?>" required>
 

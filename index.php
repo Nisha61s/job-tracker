@@ -14,7 +14,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    if ($email === '' || $password === '') {
+    if (!csrf_valid()) {
+        $errors[] = 'Invalid form submission. Please try again.';
+    }elseif ($email === '' || $password === '') {
         $errors[] = 'Enter your email and password.';
     } else {
         $stmt = $pdo->prepare('SELECT id, full_name, password_hash FROM users WHERE email = ?');
@@ -48,6 +50,7 @@ require __DIR__ . '/includes/header.php';
     <?php endforeach; ?>
 
     <form method="post" novalidate>
+                <?= csrf_field() ?>
         <label for="email">Email</label>
         <input type="email" id="email" name="email" value="<?= e($email) ?>" required>
 

@@ -113,7 +113,8 @@ $(function () {
             return;
         }
 
-        $.post('api/application_delete.php', { id: id }, null, 'json')
+        $.post('api/application_delete.php', {id: id,csrf_token: $('input[name="csrf_token"]').val()
+        }, null, 'json')
             .done(function () {
                 if (String($('#app_id').val()) === String(id)) {
                     resetForm();

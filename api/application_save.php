@@ -15,6 +15,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['errors' => ['Method not allowed.']]);
     exit;
 }
+if (!csrf_valid()) {
+    http_response_code(403);
+    echo json_encode(['errors' => ['Security check failed. Refresh the page and try again.']]);
+    exit;
+}
 
 $company   = trim($_POST['company'] ?? '');
 $jobTitle  = trim($_POST['job_title'] ?? '');

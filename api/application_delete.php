@@ -4,8 +4,8 @@ require __DIR__ . '/../includes/auth.php';
 
 header('Content-Type: application/json');
 
-if (empty($_SESSION['user_id']) || $_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(401);
+if (empty($_SESSION['user_id']) || $_SERVER['REQUEST_METHOD'] !== 'POST' || !csrf_valid()) {
+    http_response_code(403);
     echo json_encode(['success' => false]);
     exit;
 }

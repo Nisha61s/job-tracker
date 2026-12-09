@@ -20,6 +20,7 @@ require __DIR__ . '/includes/header.php';
     <p class="alert" id="formMessage" hidden></p>
 
     <form id="applicationForm" class="form-grid" novalidate>
+                <?= csrf_field() ?>
         <div>
             <label for="company">Company *</label>
             <input type="text" id="company" name="company" required>
