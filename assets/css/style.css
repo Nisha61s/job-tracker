@@ -140,3 +140,14 @@ select, textarea {
     .stats { grid-template-columns: repeat(2, 1fr); }
     .charts { grid-template-columns: 1fr; }
 }
+.btn-edit {
+    width: auto;
+    margin: 0;
+    padding: 6px 12px;
+    background: #1976d2;
+    font-size: 14px;
+}
+.btn-edit:hover { background: #0d47a1; }
+
+.btn-secondary { background: #666; margin-top: 10px; }
+.btn-secondary:hover { background: #444; }

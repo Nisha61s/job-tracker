@@ -21,17 +21,16 @@ $(function () {
                 orderable: false,
                 searchable: false,
                 render: function (id) {
-                    return '<button type="button" class="btn-delete" data-id="' + id + '">Delete</button>';
+                    return '<button type="button" class="btn-edit" data-id="' + id + '">Edit</button> ' +
+                           '<button type="button" class="btn-delete" data-id="' + id + '">Delete</button>';
                 }
             }
         ]
     });
 
-    // Default the date field to today
     function setToday() {
         $('#applied_on').val(new Date().toISOString().slice(0, 10));
     }
-    setToday();
 
     function showMessage(text, type) {
         $('#formMessage')
@@ -41,7 +40,19 @@ $(function () {
             .prop('hidden', false);
     }
 
-    // Add application
+    // Put the form back into "add" mode
+    function resetForm() {
+        $('#applicationForm')[0].reset();
+        $('#app_id').val('');
+        $('#formTitle').text('Add application');
+        $('#submitBtn').text('Add application');
+        $('#cancelEdit').prop('hidden', true);
+        setToday();
+    }
+
+    setToday();
+
+    // Add or update
     $('#applicationForm').on('submit', function (event) {
         event.preventDefault();
 
@@ -50,6 +61,8 @@ $(function () {
             return;
         }
 
+        const wasEditing = $('#app_id').val() !== '';
+
         $.ajax({
             url: 'api/application_save.php',
             method: 'POST',
@@ -57,9 +70,8 @@ $(function () {
             dataType: 'json'
         })
         .done(function () {
-            $('#applicationForm')[0].reset();
-            setToday();
-            showMessage('Application added.', 'success');
+            resetForm();
+            showMessage(wasEditing ? 'Application updated.' : 'Application added.', 'success');
             table.ajax.reload(null, false);
         })
         .fail(function (xhr) {
@@ -70,13 +82,42 @@ $(function () {
         });
     });
 
-    // Delete application
+    // Edit: load the row into the form
+    $('#applicationsTable').on('click', '.btn-edit', function () {
+        const row = table.row($(this).closest('tr')).data();
+
+        $('#app_id').val(row.id);
+        $('#company').val(row.company);
+        $('#job_title').val(row.job_title);
+        $('#location').val(row.location || '');
+        $('#job_url').val(row.job_url || '');
+        $('#status').val(row.status);
+        $('#applied_on').val(row.applied_on);
+        $('#notes').val(row.notes || '');
+
+        $('#formTitle').text('Edit application');
+        $('#submitBtn').text('Save changes');
+        $('#cancelEdit').prop('hidden', false);
+        $('#formMessage').prop('hidden', true);
+
+        $('html, body').animate({ scrollTop: $('#applicationForm').offset().top - 80 }, 200);
+    });
+
+    $('#cancelEdit').on('click', resetForm);
+
+    // Delete
     $('#applicationsTable').on('click', '.btn-delete', function () {
+        const id = $(this).data('id');
+
         if (!confirm('Delete this application?')) {
             return;
         }
-        $.post('api/application_delete.php', { id: $(this).data('id') }, null, 'json')
+
+        $.post('api/application_delete.php', { id: id }, null, 'json')
             .done(function () {
+                if (String($('#app_id').val()) === String(id)) {
+                    resetForm();
+                }
                 table.ajax.reload(null, false);
             });
     });

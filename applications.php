@@ -16,7 +16,7 @@ require __DIR__ . '/includes/header.php';
 <h1>My Applications</h1>
 
 <section class="panel">
-    <h2>Add application</h2>
+    <h2 id="formTitle">Add application</h2>
     <p class="alert" id="formMessage" hidden></p>
 
     <form id="applicationForm" class="form-grid" novalidate>
@@ -30,6 +30,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div>
             <label for="location">Location</label>
+            <input type="hidden" id="app_id" name="id" value="">
             <input type="text" id="location" name="location">
         </div>
         <div>
@@ -53,8 +54,9 @@ require __DIR__ . '/includes/header.php';
             <label for="notes">Notes</label>
             <textarea id="notes" name="notes" rows="2"></textarea>
         </div>
-        <div class="full-width">
-            <button type="submit">Add application</button>
+                <div class="full-width">
+            <button type="submit" id="submitBtn">Add application</button>
+            <button type="button" id="cancelEdit" class="btn-secondary" hidden>Cancel edit</button>
         </div>
     </form>
 </section>
